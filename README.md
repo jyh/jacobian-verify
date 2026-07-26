@@ -64,4 +64,6 @@ Pinned: `leanprover/lean4:v4.32.0-rc1`; mathlib
 
 The mathematics is due to the preprint's authors (Alpöge–Mathew–Fable,
 2026-07-20). This verification: Jason Hickey (with Claude).
+The author thanks Katherine Schlitz for bringing the announcement to his
+attention.
 License: Apache-2.0.
