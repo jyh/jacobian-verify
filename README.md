@@ -17,20 +17,25 @@ R = 2x − 3x²·y − x³·z
 
 - **`Keller.jacobian_det`** — the formal Jacobian determinant
   `det (∂Fᵢ/∂xⱼ) = −2` as an identity in `MvPolynomial (Fin 3) ℚ`
-  (formal `pderiv` partials through `Matrix.det_fin_three`) — hence valid
-  over every field of characteristic zero, all coefficients being rational.
-- **`Keller.eval_point0/1/2`, `Keller.points_pairwise_distinct`** — the full
-  three-point fiber of the preprint's Theorem 3.1:
+  (formal `pderiv` partials through `Matrix.det_fin_three`).
+- **`Keller.eval_point0/1/2`, `Keller.points_pairwise_distinct`** — three
+  distinct points of the fiber over (−1/4, 0, 0) of the preprint's Theorem 3.1:
   `F(0, 0, −1/4) = F(1, −3/2, 13/2) = F(−1, 3/2, 13/2) = (−1/4, 0, 0)`,
   with the three points pairwise distinct.
 - **`Keller.keller_not_injective`**, **`Keller.keller_not_injective_C`** —
   non-injectivity of the induced maps on `ℚ³` and on `ℂ³`.
 - **`Keller.jacobian_conjecture_counterexample`** — the headline conjunction:
-  constant nonzero formal Jacobian ∧ not injective, i.e. a Keller map that is
-  not a polynomial automorphism: the Jacobian conjecture fails in dimension 3.
+  constant nonzero formal Jacobian ∧ not injective.
 
-**Axioms:** every theorem depends on exactly
-`[propext, Classical.choice, Quot.sound]` — verify with
+Consequences (standard algebra; not formalized here):
+
+- Since every coefficient is rational, the determinant identity holds over
+  every field of characteristic zero.
+- The map is a Keller map that is not a polynomial automorphism, so the
+  Jacobian conjecture fails in dimension 3.
+
+**Axioms:** no theorem depends on an axiom beyond
+`[propext, Classical.choice, Quot.sound]`; check with
 `#print axioms Keller.jacobian_conjecture_counterexample`.
 
 ## What is NOT verified here
@@ -42,11 +47,13 @@ algebraic content of Theorem 3.1.
 
 ## Relation to other formalizations
 
-Complementary to
 [google-deepmind/formal-conjectures#4474](https://github.com/google-deepmind/formal-conjectures/pull/4474)
-(P. Lezeau and reviewers), which proves a rescaled `det = 1` variant valid in
-**all characteristics**. This file instead certifies the preprint's original
-map **verbatim** (`det = −2`) with the **full three-point fiber**.
+(P. Lezeau and reviewers, merged 2026-07-26) formalizes the same map, proves
+`det = −2` over every field, and disproves that repository's formal statement
+of the Jacobian conjecture over every field of characteristic zero. (An interim
+version of that PR used a rescaled map with `det = 1`; this section described
+it when written on 2026-07-21.) This file checks the identity over ℚ and the
+collision over ℚ and ℂ, and states no Jacobian-conjecture predicate of its own.
 
 ## Build (reproducible)
 
