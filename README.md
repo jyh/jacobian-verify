@@ -1,11 +1,16 @@
 # A kernel-checked verification of the Jacobian-conjecture counterexample
 
-Independent formal verification, in **Lean 4 + mathlib**, of the two central
-algebraic claims of the counterexample announced 2026-07-20 by Levent Alpöge
-(crediting Akhil Mathew and the Fable model) — preprint *"A Counterexample to
-the Jacobian Conjecture"*, Theorem 3.1.
+Formal verification, in **Lean 4 + mathlib**, of the two central algebraic
+claims about the counterexample that Levent Alpöge announced on 2026-07-20
+([post](https://x.com/__alpoge__/status/2079028340955197566)). The post thanks
+"akhil" for asking about the conjecture and "fable" for the work; the note below
+and the [Isabelle entry](https://isa-afp.org/entries/Jacobian_Counterexample.html)
+name them as Akhil Mathew and the AI system Claude Fable. The statement checked
+is Theorem 3.1 of an unsigned note about that map,
+[*A Counterexample to the Jacobian Conjecture*](https://ulam.ai/research/jacobian.pdf)
+(July 20, 2026).
 
-The map `F = (P, Q, R) : 𝔸³ → 𝔸³`, exactly as published:
+The map `F = (P, Q, R) : 𝔸³ → 𝔸³`, exactly as in the post and in the note:
 
 ```
 P = (1 + xy)³·z + y²·(1 + xy)·(4 + 3xy)
@@ -19,7 +24,7 @@ R = 2x − 3x²·y − x³·z
   `det (∂Fᵢ/∂xⱼ) = −2` as an identity in `MvPolynomial (Fin 3) ℚ`
   (formal `pderiv` partials through `Matrix.det_fin_three`).
 - **`Keller.eval_point0/1/2`, `Keller.points_pairwise_distinct`** — three
-  distinct points of the fiber over (−1/4, 0, 0) of the preprint's Theorem 3.1:
+  distinct points of the fiber over (−1/4, 0, 0) of the note's Theorem 3.1:
   `F(0, 0, −1/4) = F(1, −3/2, 13/2) = F(−1, 3/2, 13/2) = (−1/4, 0, 0)`,
   with the three points pairwise distinct.
 - **`Keller.keller_not_injective`**, **`Keller.keller_not_injective_C`** —
@@ -32,28 +37,40 @@ Consequences (standard algebra; not formalized here):
 - Since every coefficient is rational, the determinant identity holds over
   every field of characteristic zero.
 - The map is a Keller map that is not a polynomial automorphism, so the
-  Jacobian conjecture fails in dimension 3.
+  Jacobian conjecture fails in dimension 3. This map does not settle the
+  two-dimensional case, which is still open as of 2026-12-22.
 
 **Axioms:** no theorem depends on an axiom beyond
-`[propext, Classical.choice, Quot.sound]`; check with
-`#print axioms Keller.jacobian_conjecture_counterexample`.
+`[propext, Classical.choice, Quot.sound]`. To check, in a file that starts with
+`import JacobianVerify`, use `#print axioms` on
+`Keller.jacobian_conjecture_counterexample`, `Keller.eval_point2`,
+`Keller.points_pairwise_distinct` and `Keller.keller_not_injective_C`; every
+other theorem of the file is used by one of these four.
 
 ## What is NOT verified here
 
-The preprint's global-geometry sections (the incidence variety, fiber
-classification), the properness/behaviour-at-infinity analysis, and the
-stabilization to dimensions `n > 3`. This artifact certifies precisely the
-algebraic content of Theorem 3.1.
+The note's global-geometry sections (the incidence variety, fiber
+classification), the properness/behaviour-at-infinity analysis, the version with
+determinant 1 (Corollary 3.2), the families of Section 5, and the stabilization
+to dimensions `n > 3`. This file certifies the determinant identity and the
+three-point collision of Theorem 3.1 over ℚ, and non-injectivity over ℂ.
 
 ## Relation to other formalizations
 
-[google-deepmind/formal-conjectures#4474](https://github.com/google-deepmind/formal-conjectures/pull/4474)
-(P. Lezeau and reviewers, merged 2026-07-26) formalizes the same map, proves
-`det = −2` over every field, and disproves that repository's formal statement
-of the Jacobian conjecture over every field of characteristic zero. (An interim
-version of that PR used a rescaled map with `det = 1`; this section described
-it when written on 2026-07-21.) This file checks the identity over ℚ and the
-collision over ℚ and ℂ, and states no Jacobian-conjecture predicate of its own.
+Among other formalizations:
+
+- [google-deepmind/formal-conjectures#4474](https://github.com/google-deepmind/formal-conjectures/pull/4474)
+  (P. Lezeau and reviewers, merged 2026-07-26) formalizes the same map, proves
+  `det = −2`, and disproves that repository's formal statement of the Jacobian
+  conjecture over every field of characteristic zero.
+  [#4635](https://github.com/google-deepmind/formal-conjectures/pull/4635)
+  (merged 2026-07-28) extends the disproof to every nontrivial commutative ring,
+  through a rescaled map with `det = 1`, and states the two-variable case as open.
+- An [entry in the Isabelle Archive of Formal Proofs](https://isa-afp.org/entries/Jacobian_Counterexample.html)
+  verifies the same map in another prover.
+
+This file checks the identity over ℚ and the collision over ℚ and ℂ, and states
+no Jacobian-conjecture predicate of its own.
 
 ## Build (reproducible)
 
@@ -69,8 +86,13 @@ Pinned: `leanprover/lean4:v4.32.0-rc1`; mathlib
 
 ## Credits
 
-The mathematics is due to the preprint's authors (Alpöge–Mathew–Fable,
-2026-07-20). This verification: Jason Hickey (with Claude).
+The counterexample is due to Levent Alpöge, who credits Akhil Mathew and Claude
+Fable (announced 2026-07-20). The theorem number and the geometry named above
+are those of the unsigned note. An earlier version of this page said that the
+three were the note's authors; the note does not say who wrote it. This verification:
+Jason Hickey (with Claude). The map was found with a Claude model and this file
+was written with Claude, so the two are not independent in origin; the
+verification rests on the Lean kernel.
 The author thanks Katherine Schlitz for bringing the announcement to his
 attention.
 License: Apache-2.0.
