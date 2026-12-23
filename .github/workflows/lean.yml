@@ -38,3 +38,14 @@ jobs:
         run: python3 scripts/check_compiled.py --self-test
       - name: What every declaration rests on, and the kernel again
         run: python3 scripts/check_compiled.py JacobianVerify.lean
+      # nanoda is a checker for Lean's proofs that others wrote, in Rust. It and the exporter are built here, each at one commit.
+      - name: A second kernel, and what it must refuse
+        run: |
+          git clone -q https://github.com/leanprover/lean4export "$RUNNER_TEMP/export"
+          git -C "$RUNNER_TEMP/export" checkout -q 3de59f10bc4b4a0f2de698597aeb1246caa0df0a # its tag v4.32.0-rc1
+          cp lean-toolchain "$RUNNER_TEMP/export/"
+          (cd "$RUNNER_TEMP/export" && lake build -q)
+          git clone -q https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda"
+          git -C "$RUNNER_TEMP/nanoda" checkout -q 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+          cargo build -q --release --locked --manifest-path "$RUNNER_TEMP/nanoda/Cargo.toml"
+          python3 scripts/second_kernel.py "$RUNNER_TEMP/export/.lake/build/bin/lean4export" "$RUNNER_TEMP/nanoda/target/release/nanoda_bin" JacobianVerify.lean
