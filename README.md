@@ -3,10 +3,11 @@
 Formal verification, in **Lean 4 + mathlib**, of the two central algebraic
 claims about the counterexample that Levent Alpöge announced on 2026-07-20
 ([post](https://x.com/__alpoge__/status/2079028340955197566)). The post thanks
-"akhil" for asking about the conjecture and "fable" for the work; the note below
-and the [Isabelle entry](https://isa-afp.org/entries/Jacobian_Counterexample.html)
-name them as Akhil Mathew and the AI system Claude Fable. The statement checked
-is Theorem 3.1 of an unsigned note about that map,
+"akhil" for asking about the conjecture and "fable" for the work. The
+[Isabelle entry](https://isa-afp.org/entries/Jacobian_Counterexample.html)
+names them as Akhil Mathew and the AI system Claude Fable; the note below, as
+Akhil Mathew and Fable. The statement checked is Theorem 3.1 of that note, an
+unsigned one about the map,
 [*A Counterexample to the Jacobian Conjecture*](https://ulam.ai/research/jacobian.pdf)
 (July 20, 2026).
 
@@ -52,7 +53,7 @@ other theorem of the file is used by one of these four.
 The note's global-geometry sections (the incidence variety, fiber
 classification), the properness/behaviour-at-infinity analysis, the version with
 determinant 1 (Corollary 3.2), the families of Section 5, and the stabilization
-to dimensions `n > 3`. This file certifies the determinant identity and the
+to dimensions `n > 3`. `JacobianVerify.lean` certifies the determinant identity and the
 three-point collision of Theorem 3.1 over ℚ, and non-injectivity over ℂ.
 
 ## Relation to other formalizations
@@ -69,8 +70,8 @@ Among other formalizations:
 - An [entry in the Isabelle Archive of Formal Proofs](https://isa-afp.org/entries/Jacobian_Counterexample.html)
   verifies the same map in another prover.
 
-This file checks the identity over ℚ and the collision over ℚ and ℂ, and states
-no Jacobian-conjecture predicate of its own.
+`JacobianVerify.lean` checks the identity over ℚ and the collision over ℚ and ℂ,
+and states no Jacobian-conjecture predicate of its own.
 
 ## Build (reproducible)
 
@@ -86,12 +87,13 @@ Pinned: `leanprover/lean4:v4.32.0-rc1`; mathlib
 
 ## Credits
 
-The counterexample is due to Levent Alpöge, who credits Akhil Mathew and Claude
-Fable (announced 2026-07-20). The theorem number and the geometry named above
+The counterexample is due to Levent Alpöge (announced 2026-07-20), who thanks
+"akhil" and "fable": Akhil Mathew and Claude Fable, as the Isabelle entry names
+them. The theorem number and the geometry named above
 are those of the unsigned note. An earlier version of this page said that the
 three were the note's authors; the note does not say who wrote it. This verification:
-Jason Hickey (with Claude). The map was found with a Claude model and this file
-was written with Claude, so the two are not independent in origin; the
+Jason Hickey (with Claude). The map was found with a Claude model and
+`JacobianVerify.lean` was written with Claude, so the two are not independent in origin; the
 verification rests on the Lean kernel.
 The author thanks Katherine Schlitz for bringing the announcement to his
 attention.
