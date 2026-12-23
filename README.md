@@ -67,6 +67,24 @@ lake build           # kernel-checks everything
 Pinned: `leanprover/lean4:v4.32.0-rc1`; mathlib
 `360da6fa66c1273b76b6b2d8c5666fd5ac2e3b56`.
 
+## Checked on a hosted machine
+
+A [workflow](.github/workflows/lean.yml) repeats the check on each push to `master` and on each pull request, so that
+a reader can see it pass without a build of their own. [The run of 2026-12-23](https://github.com/jyh/jacobian-verify/actions/runs/51440144707),
+at `cd03f507`:
+
+- builds the file from its source;
+- asks for the axioms of **every** declaration of the compiled file, 30 in all, and finds none beyond
+  `propext`, `Classical.choice` and `Quot.sound`;
+- gives each of the 30 to Lean's kernel a second time, which takes them all;
+- gives the 10 public theorems of `JacobianVerify.lean` (the eleventh is private, and one of the ten uses it)
+  and all that they use, 16,906 declarations, to [nanoda](https://github.com/ammkrn/nanoda_lib), a checker for Lean's proofs that others wrote, in Rust,
+  which takes them all on those three axioms alone.
+
+Each of the last three checks above must first refuse faults that were planted for it. None of them says that a statement
+means what a reader takes it to mean. Lean's own kernel believes mathlib's compiled files here, and nanoda reads a copy
+of the proofs that [lean4export](https://github.com/leanprover/lean4export) writes from the compiled files, and believes that copy.
+
 ## Credits
 
 The mathematics is due to the preprint's authors (Alpöge–Mathew–Fable,
