@@ -57,16 +57,17 @@ def main(args):
     tools, files, red = [os.path.abspath(a) for a in args[:2]], args[2:], 0
     with tempfile.TemporaryDirectory() as tmp:
         env = {**os.environ, "LEAN_PATH": tmp}
-        for module, name, text, want in (
-            ("Clean", "clean", "theorem clean (p : Prop) : p ∨ ¬p := Classical.em p\n", "declarations with no errors"),
-            ("Axiom", "uses", "axiom bad : (1 : Nat) = 2\ntheorem uses : (1 : Nat) = 2 := bad\n", 'unpermitted axiom "bad"'),
-            ("Quiet", "quiet", QUIET, 'unpermitted axiom "sorryAx"'),
-            ("Forged", "forged", FORGED, "panicked at src/tc.rs"),  # nanoda's type checker: the proof is not a proof of the statement
+        for module, names, text, want in (
+            ("Clean", ["clean"], "theorem clean (p : Prop) : p ∨ ¬p := Classical.em p\n", "declarations with no errors"),
+            ("Axiom", ["uses"], "axiom bad : (1 : Nat) = 2\ntheorem uses : (1 : Nat) = 2 := bad\n", 'unpermitted axiom "bad"'),
+            ("Quiet", ["quiet"], QUIET, 'unpermitted axiom "sorryAx"'),
+            ("Forged", ["forged"], FORGED, "panicked at src/tc.rs"),  # nanoda's type checker: the proof is not a proof of the statement
+            ("Short", ["short", "missing"], "theorem short : (1 : Nat) = 1 := rfl\n", "the export has no theorem missing"),
         ):
             src = pathlib.Path(tmp, module + ".lean")
             src.write_text(text, encoding="utf-8")
             made = run(["lean", f"--root={tmp}", "-o", str(src.with_suffix(".olean")), str(src)], env)
-            n, words = second(tools, module, [name], tmp, (), env) if made.returncode == 0 else (0, "lean: " + made.stdout + made.stderr)
+            n, words = second(tools, module, names, tmp, (), env) if made.returncode == 0 else (0, "lean: " + made.stdout + made.stderr)
             lines = [w for w in words.splitlines() if w.strip()]
             at = next((i for i, w in enumerate(lines) if want in w), None)
             ok = at is not None and (n > 0) == (module == "Clean")
